@@ -1,0 +1,134 @@
+<div class="mb-6">
+  <%= link_to products_path, class: "inline-flex items-center text-gray-600 hover:text-blue-600 font-medium transition-colors" do %>
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+    </svg>
+    Volver a Productos
+  <% end %>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+  <!-- Product Image -->
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+    <% if @product.image_url.present? %>
+      <%= image_tag @product.image_url, class: "w-full h-96 object-cover" %>
+    <% else %>
+      <div class="w-full h-96 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+        <svg class="w-32 h-32 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+      </div>
+    <% end %>
+  </div>
+  
+  <!-- Product Info -->
+  <div>
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <!-- Title and Price -->
+      <div class="mb-6">
+        <h1 class="text-4xl font-bold text-gray-800 mb-4"><%= @product.name %></h1>
+        <div class="flex items-baseline space-x-4">
+          <p class="text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            $<%= number_with_precision(@product.price, precision: 2) %>
+          </p>
+        </div>
+      </div>
+      
+      <!-- Stock Status -->
+      <div class="mb-6">
+        <% if @product.stock > 10 %>
+          <div class="inline-flex items-center space-x-2 bg-green-100 text-green-800 px-4 py-2 rounded-lg">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="font-semibold">En Stock - <%= @product.stock %> disponibles</span>
+          </div>
+        <% elsif @product.stock > 0 %>
+          <div class="inline-flex items-center space-x-2 bg-orange-100 text-orange-800 px-4 py-2 rounded-lg">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="font-semibold">¡Últimas <%= @product.stock %> unidades!</span>
+          </div>
+        <% else %>
+          <div class="inline-flex items-center space-x-2 bg-red-100 text-red-800 px-4 py-2 rounded-lg">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="font-semibold">Producto Agotado</span>
+          </div>
+        <% end %>
+      </div>
+      
+      <!-- Description -->
+      <div class="mb-8">
+        <h2 class="text-xl font-bold text-gray-800 mb-3">Descripción</h2>
+        <p class="text-gray-600 leading-relaxed"><%= @product.description %></p>
+      </div>
+      
+      <!-- Features -->
+      <div class="mb-8 p-4 bg-gray-50 rounded-xl">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex items-center space-x-2 text-gray-700">
+            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-sm font-medium">Envío Gratis</span>
+          </div>
+          <div class="flex items-center space-x-2 text-gray-700">
+            <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-sm font-medium">Garantía</span>
+          </div>
+          <div class="flex items-center space-x-2 text-gray-700">
+            <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-sm font-medium">Pago Seguro</span>
+          </div>
+          <div class="flex items-center space-x-2 text-gray-700">
+            <svg class="w-5 h-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-sm font-medium">24/7 Soporte</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="space-y-3">
+        <% if @product.available? %>
+          <%= button_to cart_add_item_path(product_id: @product.id), class: "w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-xl transition-all transform hover:scale-105 flex items-center justify-center space-x-3" do %>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <span>Agregar al Carrito</span>
+          <% end %>
+        <% else %>
+          <div class="w-full bg-gray-300 text-gray-600 px-8 py-4 rounded-xl font-bold text-lg text-center cursor-not-allowed">
+            Producto No Disponible
+          </div>
+        <% end %>
+        
+        <% if user_signed_in? %>
+          <div class="flex gap-3">
+            <%= link_to edit_product_path(@product), class: "flex-1 bg-gray-200 text-gray-700 px-6 py-3 rounded-xl font-semibold text-center hover:bg-gray-300 transition-colors flex items-center justify-center space-x-2" do %>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+              </svg>
+              <span>Editar</span>
+            <% end %>
+            
+            <%= button_to product_path(@product), method: :delete, data: { confirm: '¿Estás seguro de eliminar este producto?' }, class: "flex-1 bg-red-100 text-red-600 px-6 py-3 rounded-xl font-semibold hover:bg-red-200 transition-colors flex items-center justify-center space-x-2" do %>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+              <span>Eliminar</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

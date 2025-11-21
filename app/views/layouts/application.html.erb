@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MiniEcommerce - Tu tienda online</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+    </style>
+  </head>
+
+  <body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex items-center space-x-8">
+            <%= link_to root_path, class: "flex items-center space-x-2 group" do %>
+              <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center transform group-hover:scale-105 transition-transform">
+                <span class="text-white font-bold text-xl">ME</span>
+              </div>
+              <span class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Mini Ecommerce</span>
+            <% end %>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-6">
+              <%= link_to "Productos", products_path, class: "text-gray-700 hover:text-blue-600 font-medium transition-colors" %>
+              <% if user_signed_in? %>
+                <%= link_to "Mis Pedidos", orders_path, class: "text-gray-700 hover:text-blue-600 font-medium transition-colors" %>
+              <% end %>
+            </div>
+          </div>
+          
+          <!-- Right side -->
+          <div class="flex items-center space-x-4">
+            <% if user_signed_in? %>
+              <div class="hidden md:flex items-center space-x-3">
+                <div class="flex items-center space-x-2 bg-gray-100 px-3 py-2 rounded-lg">
+                  <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                    <span class="text-white text-xs font-semibold"><%= current_user.email.first.upcase %></span>
+                  </div>
+                  <span class="text-sm font-medium text-gray-700"><%= current_user.email.split('@').first %></span>
+                </div>
+                <%= link_to "Salir", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-gray-600 hover:text-red-600 font-medium transition-colors" %>
+              </div>
+            <% else %>
+              <div class="hidden md:flex items-center space-x-3">
+                <%= link_to "Iniciar Sesión", new_user_session_path, class: "text-gray-700 hover:text-blue-600 font-medium transition-colors" %>
+                <%= link_to "Registrarse", new_user_registration_path, class: "bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all transform hover:scale-105" %>
+              </div>
+            <% end %>
+            
+            <!-- Cart Button -->
+            <%= link_to cart_path, class: "relative group" do %>
+              <div class="flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-lg hover:shadow-lg transition-all transform hover:scale-105">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <span class="font-medium hidden sm:inline">Carrito</span>
+                <% if @cart_items.any? %>
+                  <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center font-bold animate-pulse">
+                    <%= @cart_items.sum(&:quantity) %>
+                  </span>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Notifications -->
+    <% if notice || alert %>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <% if notice %>
+          <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-lg shadow-sm animate-fade-in">
+            <div class="flex items-center">
+              <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              <p class="text-green-800 font-medium"><%= notice %></p>
+            </div>
+          </div>
+        <% end %>
+        
+        <% if alert %>
+          <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg shadow-sm animate-fade-in">
+            <div class="flex items-center">
+              <svg class="w-5 h-5 text-red-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+              </svg>
+              <p class="text-red-800 font-medium"><%= alert %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="text-center text-gray-600">
+          <p class="font-medium">Mini Ecommerce &copy; <%= Time.current.year %></p>
+          <p class="text-sm mt-2">Desarrollado con Ruby on Rails <%= Rails.version %></p>
+        </div>
+      </div>
+    </footer>
+
+    <style>
+      @keyframes fade-in {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.3s ease-out;
+      }
+    </style>
+  </body>
+</html>

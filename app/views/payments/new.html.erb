@@ -1,0 +1,102 @@
+<div class="mb-6">
+  <%= link_to orders_path, class: "inline-flex items-center text-gray-600 hover:text-blue-600 font-medium transition-colors" do %>
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+    </svg>
+    Volver a Pedidos
+  <% end %>
+</div>
+
+<h1 class="text-4xl font-bold text-gray-800 mb-8 text-center">Checkout - Pago</h1>
+
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+    <!-- Order Summary Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-6">
+      <h2 class="text-2xl font-bold text-white mb-2">Resumen del Pedido #<%= @order.id %></h2>
+      <p class="text-blue-100">Completa tu pago de forma segura</p>
+    </div>
+    
+    <div class="p-8">
+      <!-- Order Items -->
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Productos</h3>
+        <div class="space-y-3">
+          <% @order.line_items.each do |item| %>
+            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+              <div class="flex-1">
+                <p class="font-semibold text-gray-800"><%= item.product.name %></p>
+                <p class="text-sm text-gray-500">Cantidad: <%= item.quantity %></p>
+              </div>
+              <span class="font-bold text-gray-800">$<%= number_with_precision(item.subtotal, precision: 2) %></span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      
+      <!-- Total -->
+      <div class="border-t-2 border-gray-200 pt-4 mb-8">
+        <div class="flex justify-between items-center">
+          <span class="text-xl font-bold text-gray-800">Total a pagar:</span>
+          <span class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            $<%= number_with_precision(@order.total, precision: 2) %>
+          </span>
+        </div>
+      </div>
+      
+      <!-- Payment Form -->
+      <form id="payment-form" class="space-y-6">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-3">
+            Información de Pago
+          </label>
+          <div id="payment-element" class="p-4 border border-gray-300 rounded-lg bg-gray-50"></div>
+        </div>
+        
+        <button id="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:shadow-xl transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+          <span id="button-text">Pagar $<%= number_with_precision(@order.total, precision: 2) %></span>
+          <span id="spinner" class="hidden">Procesando...</span>
+        </button>
+        
+        <div id="payment-message" class="hidden text-red-600 text-center font-semibold"></div>
+      </form>
+      
+      <!-- Security Info -->
+      <div class="mt-8 pt-6 border-t border-gray-200">
+        <div class="flex items-center justify-center space-x-6 text-sm text-gray-500">
+          <div class="flex items-center space-x-2">
+            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span>Pago 100% Seguro</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            <span>Encriptación SSL</span>
+          </div>
+        </div>
+        <p class="text-center text-xs text-gray-400 mt-4">Powered by Stripe</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+  const stripe = Stripe('<%= @publishable_key %>');
+  let elements;
+  
+  initialize();
+  
+  async function initialize() {
+    const response = await fetch('<%= payments_path(order_id: @order.id) %>', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('[name="csrf-token"]').content
+      }
+    });
+    
+    const { clientSecret } = await response.

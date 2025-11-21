@@ -1,0 +1,133 @@
+<div class="mb-8">
+  <h1 class="text-4xl font-bold text-gray-800 mb-2">Mis Pedidos</h1>
+  <p class="text-gray-600">Revisa el estado de todos tus pedidos</p>
+</div>
+
+<% if @orders.empty? %>
+  <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
+    <svg class="w-32 h-32 text-gray-300 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+    </svg>
+    <h2 class="text-3xl font-bold text-gray-400 mb-4">No tienes pedidos aún</h2>
+    <p class="text-gray-500 mb-8">Explora nuestro catálogo y realiza tu primera compra</p>
+    <%= link_to products_path, class: "inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105" do %>
+      <span class="flex items-center space-x-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+        </svg>
+        <span>Ir de Compras</span>
+      </span>
+    <% end %>
+  </div>
+<% else %>
+  <div class="space-y-6">
+    <% @orders.each do |order| %>
+      <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow overflow-hidden border border-gray-100">
+        <div class="p-6">
+          <!-- Order Header -->
+          <div class="flex flex-wrap items-center justify-between mb-4 gap-4">
+            <div>
+              <h3 class="text-xl font-bold text-gray-800 mb-1">
+                Pedido #<%= order.id %>
+              </h3>
+              <p class="text-sm text-gray-500">
+                <%= order.created_at.strftime("%d de %B, %Y a las %H:%M") %>
+              </p>
+            </div>
+            
+            <!-- Status Badge -->
+            <div>
+              <% case order.status %>
+              <% when 'pending' %>
+                <span class="inline-flex items-center space-x-2 bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full text-sm font-semibold">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Pendiente</span>
+                </span>
+              <% when 'paid' %>
+                <span class="inline-flex items-center space-x-2 bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Pagado</span>
+                </span>
+              <% when 'shipped' %>
+                <span class="inline-flex items-center space-x-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"></path>
+                    <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z"></path>
+                  </svg>
+                  <span>Enviado</span>
+                </span>
+              <% when 'delivered' %>
+                <span class="inline-flex items-center space-x-2 bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Entregado</span>
+                </span>
+              <% when 'cancelled' %>
+                <span class="inline-flex items-center space-x-2 bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-semibold">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                  </svg>
+                  <span>Cancelado</span>
+                </span>
+              <% end %>
+            </div>
+          </div>
+          
+          <!-- Order Items -->
+          <div class="space-y-3 mb-4">
+            <% order.line_items.limit(3).each do |item| %>
+              <div class="flex items-center space-x-4">
+                <% if item.product.image_url.present? %>
+                  <%= image_tag item.product.image_url, class: "w-16 h-16 object-cover rounded-lg" %>
+                <% else %>
+                  <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
+                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                  </div>
+                <% end %>
+                
+                <div class="flex-1">
+                  <p class="font-semibold text-gray-800"><%= item.product.name %></p>
+                  <p class="text-sm text-gray-500">Cantidad: <%= item.quantity %></p>
+                </div>
+                
+                <p class="font-bold text-gray-800">
+                  $<%= number_with_precision(item.subtotal, precision: 2) %>
+                </p>
+              </div>
+            <% end %>
+            
+            <% if order.line_items.count > 3 %>
+              <p class="text-sm text-gray-500 text-center pt-2">
+                + <%= order.line_items.count - 3 %> producto(s) más
+              </p>
+            <% end %>
+          </div>
+          
+          <!-- Order Footer -->
+          <div class="flex flex-wrap items-center justify-between pt-4 border-t border-gray-200 gap-4">
+            <div>
+              <p class="text-sm text-gray-600 mb-1">Total del pedido</p>
+              <p class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                $<%= number_with_precision(order.total, precision: 2) %>
+              </p>
+            </div>
+            
+            <%= link_to order_path(order), class: "bg-gradient-to-r from-gray-600 to-gray-700 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105 flex items-center space-x-2" do %>
+              <span>Ver Detalles</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

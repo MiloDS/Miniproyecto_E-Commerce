@@ -1,0 +1,146 @@
+<!-- Hero Section -->
+<div class="relative bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl overflow-hidden mb-12 shadow-2xl">
+  <div class="absolute inset-0 bg-black opacity-10"></div>
+  <div class="relative px-8 py-16 sm:px-12 sm:py-20 text-center">
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+      Bienvenido a Mini Ecommerce
+    </h1>
+    <p class="text-xl sm:text-2xl text-blue-50 mb-8 max-w-2xl mx-auto">
+      Descubre productos increíbles con los mejores precios del mercado
+    </p>
+    <%= link_to products_path, class: "inline-block" do %>
+      <div class="bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-50 transform hover:scale-105 transition-all shadow-xl hover:shadow-2xl">
+        Explorar Productos
+        <span class="ml-2">→</span>
+      </div>
+    <% end %>
+  </div>
+  
+  <!-- Decorative shapes -->
+  <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white opacity-10 rounded-full"></div>
+  <div class="absolute bottom-0 left-0 -mb-8 -ml-8 w-40 h-40 bg-white opacity-10 rounded-full"></div>
+</div>
+
+<!-- Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+  <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-shadow">
+    <div class="flex items-center space-x-4">
+      <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="text-2xl font-bold text-gray-800"><%= Product.count %></p>
+        <p class="text-gray-600">Productos Disponibles</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-shadow">
+    <div class="flex items-center space-x-4">
+      <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="text-2xl font-bold text-gray-800">100%</p>
+        <p class="text-gray-600">Pagos Seguros</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-shadow">
+    <div class="flex items-center space-x-4">
+      <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="text-2xl font-bold text-gray-800">24/7</p>
+        <p class="text-gray-600">Envío Rápido</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Featured Products Section -->
+<div class="mb-8">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-3xl font-bold text-gray-800">Productos Destacados</h2>
+    <%= link_to products_path, class: "text-blue-600 hover:text-blue-700 font-semibold flex items-center space-x-2 group" do %>
+      <span>Ver todos</span>
+      <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+      </svg>
+    <% end %>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+  <% @featured_products.each do |product| %>
+    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-100 group">
+      <div class="relative overflow-hidden bg-gray-100">
+        <% if product.image_url.present? %>
+          <%= image_tag product.image_url, class: "w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300" %>
+        <% else %>
+          <div class="w-full h-64 flex items-center justify-center bg-gradient-to-br from-gray-200 to-gray-300">
+            <svg class="w-20 h-20 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+        <% end %>
+        
+        <% if product.stock < 5 && product.stock > 0 %>
+          <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold shadow-lg">
+            ¡Últimas unidades!
+          </div>
+        <% end %>
+      </div>
+      
+      <div class="p-6">
+        <h3 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors">
+          <%= product.name %>
+        </h3>
+        <p class="text-gray-600 mb-4 line-clamp-2"><%= truncate(product.description, length: 100) %></p>
+        
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              $<%= number_with_precision(product.price, precision: 2) %>
+            </p>
+            <p class="text-sm text-gray-500">Stock: <%= product.stock %> disponibles</p>
+          </div>
+        </div>
+        
+        <div class="flex gap-2">
+          <%= link_to product_path(product), class: "flex-1 bg-gradient-to-r from-gray-600 to-gray-700 text-white px-4 py-3 rounded-lg text-center font-semibold hover:from-gray-700 hover:to-gray-800 transition-all transform hover:scale-105 shadow-md" do %>
+            Ver Detalles
+          <% end %>
+          
+          <% if product.available? %>
+            <%= button_to cart_add_item_path(product_id: product.id), class: "flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-md" do %>
+              Agregar
+            <% end %>
+          <% else %>
+            <div class="flex-1 bg-gray-300 text-gray-600 px-4 py-3 rounded-lg text-center font-semibold cursor-not-allowed">
+              Agotado
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if @featured_products.empty? %>
+  <div class="text-center py-16">
+    <svg class="w-24 h-24 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+    </svg>
+    <h3 class="text-2xl font-bold text-gray-400 mb-2">No hay productos disponibles</h3>
+    <p class="text-gray-500">Agrega productos para comenzar a vender</p>
+  </div>
+<% end %>
